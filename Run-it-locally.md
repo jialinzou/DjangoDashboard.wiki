@@ -52,6 +52,5 @@ Open another terminal, type:
 `sudo rabbitmq-server`  
 open another terminal, type:  
 `celery -A dashboard worker -l info`  
-
 open another terminal, type:
 `celery -A dashboard beat -l info`   
