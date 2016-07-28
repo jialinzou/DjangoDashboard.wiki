@@ -1,25 +1,19 @@
 Welcome to the DjangoDashboard wiki!
 
 ## Pre-requirements
-1. python 3.4 [download](https://www.python.org/ftp/python/3.4.5/Python-3.4.5.tgz)
-2. virtualenv: `sudo pip install virtualenv`
-3. postgres: [download](http://www.enterprisedb.com/postgresql-953-installers-osx&ls=Crossover&type=Crossover)
-4. rabbitmq: `sudo brew install rabbitmq`  
-_For more about brew, go to_ [brew](http://brew.sh/)
+1. AWS account
+2. CLI for AWS elastic beanstalk:  
+`pip install awsebcli`
 
 ## Get it running
-1. Create and start a virtual environment named 'venv', open your terminal and type:    
-`virtualenv -p python3.4 venv`  
-`source venv/bin/activate`  
-_For more about virtualenv, go to_ [virtualenv](https://virtualenv.pypa.io/en/stable/).
-
-2. Make a folder named 'project' and cd into it:   
+1. Make a folder named 'project' and cd into it:   
 `mkdir project`  
 `cd project` 
 
 3. Clone this git repo:     
 `git clone https://github.com/jialinzou/DjangoDashboard.git`  
 rename folder 'DjangoDashboard' to 'dashboard'
+
 4. Install python packages:  
 create a file named 'requirements.txt', fill it into following content:  
 `Django==1.9.7`  
