@@ -1,0 +1,138 @@
+Welcome to the DjangoDashboard wiki!
+
+== Pre-requirements
+1. AWS account
+2. CLI for AWS elastic beanstalk:  
+  $pip install awsebcli
+
+== Get it running
+(1) Make a folder named 'project' and cd into it:
+  $mkdir project
+  $cd project 
+(2) Clone this git repo:     
+  $git clone https://github.com/jialinzou/DjangoDashboard.git
+rename folder 'DjangoDashboard' to 'dashboard'
+
+(3) Add other config files to ebextensions. 
+  $mkdir .ebextensions
+under '.ebextensions' folder, create following files:
+
+01_package.config 
+   
+  packages:
+    yum:
+      git: []
+      postgresql93-devel: []
+      openssl-devel: []
+      libffi-devel: []
+
+02_python.config
+
+  container_commands:
+    01_migrate:
+      command: "source /opt/python/run/venv/bin/activate && python dashboard/manage.py migrate --noinput"
+      leader_only: true
+    02_collectstatic:
+      command: "source /opt/python/run/venv/bin/activate && python dashboard/manage.py collectstatic --noinput"
+
+  option_settings:
+    "aws:elasticbeanstalk:application:environment":
+      DJANGO_SETTINGS_MODULE: "dashboard.settings"
+      "PYTHONPATH": "/opt/python/current/app/dashboard:$PYTHONPATH"
+      "ALLOWED_HOSTS": ".elasticbeanstalk.com"
+    "aws:elasticbeanstalk:container:python":
+      WSGIPath: dashboard/dashboard/wsgi.py
+      NumProcesses: 3
+      NumThreads: 20
+    "aws:elasticbeanstalk:container:python:staticfiles":
+      "/static/": "dashboard/application/chart/static/"
+
+03_supervisor.config
+
+  files:
+    "/opt/python/etc/supervisord.conf":
+      mode: "000755"
+      owner: root
+      group: root
+      content: |
+        [unix_http_server]
+        file=/opt/python/run/supervisor.sock   ; (the path to the socket file)
+        ;chmod=0700                 ; socket file mode (default 0700)
+        ;chown=nobody:nogroup       ; socket file uid:gid owner
+
+        [supervisord]
+        nodaemon=false
+        logfile=/opt/python/log/supervisord.log ; (main log file;default $CWD/supervisord.log)
+        logfile_maxbytes=10MB        ; (max main logfile bytes b4 rotation;default 50MB)
+        logfile_backups=10           ; (num of main logfile rotation backups;default 10)
+        loglevel=debug                ; (log level;default info; others: debug,warn,trace)
+        pidfile=/opt/python/run/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+        minfds=1024                  ; (min. avail startup file descriptors;default 1024)
+        minprocs=200                 ; (min. avail process descriptors;default 200)
+        directory=/opt/python/current/app    ; (default is not to cd during start)
+        ;nocleanup=true              ; (don't clean up tempfiles at start;default false)
+
+04_post_deploy.config
+
+      # install rabbit if not installed
+      if ! type "rabbitmq-server" > /dev/null
+      then
+        # Add and enable relevant application repositories:
+        # Note: We are also enabling third party remi package repositories.
+        wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+        wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
+        sudo rpm -Uvh remi-release-6*.rpm epel-release-6*.rpm
+
+        # Finally, download and install Erlang:
+        y | yum install -y erlang
+        # Download the latest RabbitMQ package using wget:
+        wget http://www.rabbitmq.com/releases/rabbitmq-server/v3.2.2/rabbitmq-server-3.2.2-1.noarch.rpm
+
+        # Add the necessary keys for verification:
+        rpm --import http://www.rabbitmq.com/rabbitmq-signing-key-public.asc
+
+        # Install the .RPM package using YUM:
+        while true; do echo y; done | yum install rabbitmq-server-3.2.2-1.noarch.rpm || true
+      fi
+      
+      
+      supervisord -c "/opt/python/etc/abcd.conf"
+
+(4) commit changes in git
+  $git init
+  $git add .
+  $git commit -m 'added config files'
+
+(5) Config EB, follow steps in this link [EB CLI](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-configuration.html)  
+  $eb init  
+in step 2: get your access ID and key from [here](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html)   
+
+in step 5: select '3) python' 
+
+(6) Create EB environment
+  $eb create
+
+Just like eb init, this command will prompt you with a series of questions.
+
+"Environment Name"
+
+You should use a similar naming convention to what Amazon suggests – e.g., application_name-env_name
+
+"DNS CNAME prefix"
+
+When you deploy an app to Elastic Beanstalk you will automatically get a domain name like xxx.elasticbeanstalk.com. DNS CNAME prefix is what you want to be used in place of xxx. The default probably won’t work if you’re following along because somebody else has already used it (the names are global to AWS), so pick something unique and keep on going.
+
+(7) You probably get error for the first time, since database is not set up ready.
+Again, use eb console to open up the Beanstalk configuration page.
+
+
+elastic beanstalk config page
+From there, do the following:
+
+Click the “Configuration” link.
+Scroll all the way to the bottom of the page, and then under the “Data Tier” section, click the link “create a new RDS database”.
+On the RDS setup page change the “DB Engine” to “postgres”.
+Add a “Master Username” and “Master Password”.
+Save the changes.
+
+create new rds database
