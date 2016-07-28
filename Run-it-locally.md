@@ -50,7 +50,6 @@ in your browser, type 'http://127.0.0.1:8000/chart/', you should see a site runn
 2. Run celery to fetch data  
 Open another terminal, type:  
 `sudo rabbitmq-server`  
-
 open another terminal, type:  
 `celery -A dashboard worker -l info`  
 
