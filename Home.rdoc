@@ -122,12 +122,10 @@ You should use a similar naming convention to what Amazon suggests – e.g., app
 
 When you deploy an app to Elastic Beanstalk you will automatically get a domain name like xxx.elasticbeanstalk.com. DNS CNAME prefix is what you want to be used in place of xxx. The default probably won’t work if you’re following along because somebody else has already used it (the names are global to AWS), so pick something unique and keep on going.
 
+
 (7) You probably get error for the first time, since database is not set up ready.
 Again, use eb console to open up the Beanstalk configuration page.
-
-
-elastic beanstalk config page
-From there, do the following:
+  $eb console
 
 Click the “Configuration” link.
 Scroll all the way to the bottom of the page, and then under the “Data Tier” section, click the link “create a new RDS database”.
@@ -135,4 +133,26 @@ On the RDS setup page change the “DB Engine” to “postgres”.
 Add a “Master Username” and “Master Password”.
 Save the changes.
 
-create new rds database
+(8) Modify /project/dashboard/dashboard/settings.py 'DATABASES' section with your databases name.
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': 'iotd',
+            'USER': 'iotd',
+            'PASSWORD': 'iotd',
+            'HOST': 'localhost',
+            'PORT': '5432',
+        }
+    }
+
+(9) Commit changes, deploy again
+  $git init
+  $git add .
+  $git commit -m 'added config files'
+  $eb deploy
+
+(10) succeed
+
+  $eb open
+
+to open the web page. add '/chart' at the end of the url, you should see the web page.
