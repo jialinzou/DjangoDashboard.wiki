@@ -43,11 +43,12 @@ open /project/dashboard/dashboard/settings.py
  `} `  
 
 ### Start local server
-in your terminal, type:  
+1. In your terminal, type:  
 `python dashboard/manage.py runserver`  
-in your browser type 'http://127.0.0.1:8000/chart/'
+in your browser, type 'http://127.0.0.1:8000/chart/', you should see a site running, but no data.
 
-open another terminal, type:  
+2. Run celery to fetch data
+Open another terminal, type:  
 `sudo rabbitmq-server`  
 
 open another terminal, type:  
