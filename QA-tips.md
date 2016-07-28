@@ -9,26 +9,26 @@ You will get Top 3 posts:
  {"link": "https://www.facebook.com/RodalesOrganicLife/posts/10154506672289642", "viral_unique": 7621, "unique": 33526}]  
 
 Other options:  
-get_top_pages
-get_top_posts
+get_top_pages  
+get_top_posts  
         
-get_posts_BI
-get_BI_users
+get_posts_BI  
+get_BI_users  
      
-get_posts_RW
-get_RW_users       
+get_posts_RW  
+get_RW_users         
 
-get_posts_PVN
-get_PVN_users
+get_posts_PVN  
+get_PVN_users  
 
-get_posts_MH
-get_MH_users
-
-get_posts_WH
-get_WH_users
+get_posts_MH  
+get_MH_users  
+ 
+get_posts_WH  
+get_WH_users  
       
-get_posts_ROL
-get_ROL_users
+get_posts_ROL  
+get_ROL_users  
 
-get_posts_WE
-get_WE_users
+get_posts_WE  
+get_WE_users  
