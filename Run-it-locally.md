@@ -43,6 +43,7 @@ open /project/dashboard/dashboard/settings.py
  `} `  
 
 ### Start local server
+in your terminal, type:  
 `python dashboard/manage.py runserver`  
 in your browser type 'http://127.0.0.1:8000/chart/'
 
