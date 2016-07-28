@@ -28,3 +28,15 @@ create a file named 'requirements.txt', fill it into following content:
 `celery==3.1.23`  
 in terminal type:  
 `pip install -r requirements.txt`
+5. Change Databases settings:
+open /project/dashboard/dashboard/settings.py  
+`DATABASES = {`  
+ `    'default': {`  
+ `        'ENGINE': 'django.db.backends.postgresql',`  
+ `        'NAME': 'ebdb',`  
+ `        'USER': 'username',`  
+ `        'PASSWORD': 'password',`  
+ `        'HOST': '127.0.0.1',`  
+ `        'PORT': '5432',`  
+ `        }`  
+ `} `  
