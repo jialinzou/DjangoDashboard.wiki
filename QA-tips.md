@@ -14,7 +14,7 @@ You will get Top 3 posts:
  "viral_unique": 7621,  
  "unique": 33526}]  
 
-Other options:  
+## Try other options:  
 get_top_pages  
 get_top_posts  
         
