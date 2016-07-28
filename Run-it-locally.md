@@ -6,6 +6,7 @@
 _For more about brew, go to_ [brew](http://brew.sh/)
 
 ## Get it running
+### Setting up environment
 1. Create and start a virtual environment named 'venv', open your terminal and type:    
 `virtualenv -p python3.4 venv`  
 `source venv/bin/activate`  
@@ -40,3 +41,16 @@ open /project/dashboard/dashboard/settings.py
  `        'PORT': '5432',`  
  `        }`  
  `} `  
+
+### Start local server
+`python dashboard/manage.py runserver`  
+in your browser type 'http://127.0.0.1:8000/chart/'
+
+open another terminal, type:  
+`sudo rabbitmq-server`  
+
+open another terminal, type:  
+`celery -A dashboard worker -l info`  
+
+open another terminal, type:
+`celery -A dashboard beat -l info`   
