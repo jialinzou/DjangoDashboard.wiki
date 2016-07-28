@@ -1,6 +1,6 @@
 ## Get top posts from Facebook
 
-Copy the following link to your browser:
+Copy the following link to your browser:  
 http://analytics-dashboard.us-east-1.elasticbeanstalk.com/chart/get_top_posts
 
 You will get Top 3 posts:  
