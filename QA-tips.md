@@ -4,9 +4,15 @@ Copy the following link to your browser:
 http://analytics-dashboard.us-east-1.elasticbeanstalk.com/chart/get_top_posts
 
 You will get Top 3 posts:  
-[{"link": "https://www.facebook.com/bicyclingmag/posts/10154400643776670", "viral_unique": 26158, "unique": 72302},  
- {"link": "https://www.facebook.com/RunnersWorld/posts/10153621174611987", "viral_unique": 130300, "unique": 568240},  
- {"link": "https://www.facebook.com/RodalesOrganicLife/posts/10154506672289642", "viral_unique": 7621, "unique": 33526}]  
+[{"link": "https://www.facebook.com/bicyclingmag/posts/10154400643776670",   
+"viral_unique": 26158,   
+"unique": 72302},    
+ {"link": "https://www.facebook.com/RunnersWorld/posts/10153621174611987",   
+"viral_unique": 130300,   
+"unique": 568240},    
+ {"link": "https://www.facebook.com/RodalesOrganicLife/posts/10154506672289642",  
+ "viral_unique": 7621,  
+ "unique": 33526}]  
 
 Other options:  
 get_top_pages  
