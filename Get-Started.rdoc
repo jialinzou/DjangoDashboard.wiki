@@ -74,29 +74,44 @@ under '.ebextensions' folder, create following files:
 
 04_post_deploy.config
 
-      # install rabbit if not installed
-      if ! type "rabbitmq-server" > /dev/null
-      then
-        # Add and enable relevant application repositories:
-        # Note: We are also enabling third party remi package repositories.
-        wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
-        wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
-        sudo rpm -Uvh remi-release-6*.rpm epel-release-6*.rpm
+      files:
+        "/opt/elasticbeanstalk/hooks/appdeploy/post/99_post_delayed_job.sh":
+          mode: "000755"
+          owner: root
+          group: root
+          content: |
+            # kill rabbit
+            kill -9 `ps -ef | grep "rabbit" | awk {'print$2'}`
 
-        # Finally, download and install Erlang:
-        y | yum install -y erlang
-        # Download the latest RabbitMQ package using wget:
-        wget http://www.rabbitmq.com/releases/rabbitmq-server/v3.2.2/rabbitmq-server-3.2.2-1.noarch.rpm
+            # kill supervisord
+            kill `ps -ef | grep "supervisord -c" | awk {'print$2'}`
 
-        # Add the necessary keys for verification:
-        rpm --import http://www.rabbitmq.com/rabbitmq-signing-key-public.asc
+            # kill celery
+            kill -9 `ps -ef | grep "celery" | awk {'print$2'}`
 
-        # Install the .RPM package using YUM:
-        while true; do echo y; done | yum install rabbitmq-server-3.2.2-1.noarch.rpm || true
-      fi
+            # install rabbit if not installed
+            if ! type "rabbitmq-server" > /dev/null
+            then
+              # Add and enable relevant application repositories:
+              # Note: We are also enabling third party remi package repositories.
+              wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+              wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm
+              sudo rpm -Uvh remi-release-6*.rpm epel-release-6*.rpm
+
+              # Finally, download and install Erlang:
+              y | yum install -y erlang
+              # Download the latest RabbitMQ package using wget:
+              wget http://www.rabbitmq.com/releases/rabbitmq-server/v3.2.2/rabbitmq-server-3.2.2-1.noarch.rpm
+
+              # Add the necessary keys for verification:
+              rpm --import http://www.rabbitmq.com/rabbitmq-signing-key-public.asc
+
+              # Install the .RPM package using YUM:
+              while true; do echo y; done | yum install rabbitmq-server-3.2.2-1.noarch.rpm || true
+            fi
       
       
-      supervisord -c "/opt/python/etc/abcd.conf"
+            supervisord -c "/opt/python/etc/abcd.conf"
 
 (4) commit changes in git
   $git init
