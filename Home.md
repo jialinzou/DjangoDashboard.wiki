@@ -6,7 +6,7 @@ Welcome to the DjangoDashboard wiki!
 ### 3. [Project layout](https://github.com/jialinzou/DjangoDashboard/wiki/'Modern'-Django-project-layout)
     An example of how to layout your Django application. Which is not the   
     only way, I just found this works well for both AWS EB and Celery.  
-### 4. Postgres Settings 
+### 4. [Postgres Settings](https://github.com/jialinzou/DjangoDashboard/wiki/Postgres-Settings)  
     Install Postgres on your Mac.  
 ### 5. Celery Settings  
 ### 6. Elastic Beanstalk Settings  
