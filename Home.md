@@ -4,7 +4,8 @@ Welcome to the DjangoDashboard wiki!
 ### 2. Run it locally
     Setup Django, Postgres, Celery and Rabbitmq locally.   
 ### 3. Project layout
-    An example of how to layout your Django application. Which is not the only way, I just found this works well for both AWS EB and Celery.  
+    An example of how to layout your Django application. Which is not the   
+    only way, I just found this works well for both AWS EB and Celery.  
 ### 4. Postgres Settings 
     Install Postgres on your Mac.  
 ### 5. Celery Settings  
