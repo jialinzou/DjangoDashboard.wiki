@@ -4,3 +4,4 @@ Here are some tutorials that I found helpful, while I developed this project:
 3. [Postgres Tutorial](http://www.postgresqltutorial.com/)  
 4. [Virtualenv Doc](https://virtualenv.pypa.io/en/stable/#)  
 5. [Writing your first Django app](https://docs.djangoproject.com/en/1.9/intro/tutorial01/)   
+6. [Connecting to Your Linux Instance Using SSH](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html)  
