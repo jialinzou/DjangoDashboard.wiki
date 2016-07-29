@@ -1,0 +1,30 @@
+  requirements.txt 
+  projectname
+  ├── manage.py  
+  ├── projectname  
+  │   ├── __init__.py  
+  │   ├── celery.py  
+  │   ├── settings.py  
+  │   ├── urls.py  
+  │   └── wsgi.py     
+  |
+  └── applications
+      ├── __init__.py 
+      ├── app1
+      └── app2
+           ├── __init__.py 
+           |── static  
+           │   ├── css  
+           │   └── js
+           |── templates  
+           │   ├── home.html  
+           │   └── sth.html
+           |── models
+           |   ├── __init__.py   
+           │   └── app2.py
+           |── views
+           |   ├── __init__.py  
+           │   ├── view1.py  
+           │   └── view2.py
+           |── urls.py
+           └── tasks.py  
