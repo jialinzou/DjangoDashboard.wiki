@@ -10,5 +10,5 @@ Welcome to the DjangoDashboard wiki!
     Install Postgres on your Mac.  
 ### 5. Celery Settings  
 ### 6. Elastic Beanstalk Settings  
-### 7. Other online tutorials  
+### 7. [Other online tutorials](https://github.com/jialinzou/DjangoDashboard/wiki/Other-online-tutorial)  
     Other tutorials that I found helpful while I developed this project.
